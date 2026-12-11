@@ -124,15 +124,4 @@ make clean
 
 ## Limitations
 
-- Only `ARRAY_N = 4`, `DATA_WIDTH = 8` has been tested. `pe.sv` hard-codes its
-  accumulator width as `2*DATA_WIDTH + 2`, which matches the top level only when
-  `ARRAY_N = 4`. Other sizes need an `ACC_WIDTH` parameter on the PE.
-- `clear` is global. It zeroes the accumulators only when the inputs are zero and
-  the array is idle; it can't overlap one matrix's drain with the next one's
-  start.
-- `valid_out` of the core is a delayed copy of `valid_in` (latency
-  `2*ARRAY_N-1`). It is not a "results final" flag for arbitrary stream
-  lengths; use `done` from the wrapper for that.
 - Synthesized in Yosys, LUT counts and Fmax were not measured.
-  
->>>>>>> 5830bbf (Added hardware accelerator RTL, testbenches, and synthesis documentations)
