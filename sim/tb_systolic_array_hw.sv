@@ -8,7 +8,7 @@
 module tb_systolic_array_hw;
 
     parameter int DATA_WIDTH = 8;
-    parameter int ARRAY_N    = 4;
+    parameter int ARRAY_N    = 8;
     parameter int CLK_PERIOD = 10;
     localparam int ACC_W     = (2*DATA_WIDTH)+$clog2(ARRAY_N);
     localparam int ADDR_W    = $clog2(ARRAY_N*ARRAY_N);
@@ -182,6 +182,13 @@ module tb_systolic_array_hw;
                 B[i][j] = (i * j) % 2 ? -128 : 127;
             end
         run_test("signed extremes");
+
+        for (int i = 0; i < ARRAY_N; i++)
+        for (int j = 0; j < ARRAY_N; j++) begin
+            A[i][j] = -128;
+            B[i][j] = -128;
+        end
+        run_test("all most-negative");
 
         // Tests 4-8: random matrices
         for (int n = 0; n < 5; n++) begin

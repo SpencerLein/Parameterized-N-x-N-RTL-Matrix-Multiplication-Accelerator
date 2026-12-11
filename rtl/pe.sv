@@ -1,5 +1,6 @@
 module pe #(
-    parameter int DATA_WIDTH = 8
+    parameter int DATA_WIDTH = 8,
+    parameter int ACC_WIDTH  = 2*DATA_WIDTH + 2
 )(
     input  logic                               clk,
     input  logic                               rst_n,
@@ -8,7 +9,7 @@ module pe #(
     input  logic signed [DATA_WIDTH-1:0]       top_in,
     output logic signed [DATA_WIDTH-1:0]       right_out,
     output logic signed [DATA_WIDTH-1:0]       bot_out,
-    output logic signed [(2*DATA_WIDTH)+1:0]   acc_out
+    output logic signed [ACC_WIDTH-1:0]   acc_out
 );
 
     // Internal registers for data forwarding (systolic flow)
@@ -16,7 +17,7 @@ module pe #(
     logic signed [DATA_WIDTH-1:0] r_weight;
     
     // Accumulator register
-    logic signed [(2*DATA_WIDTH)+1:0] r_acc;
+    logic signed [ACC_WIDTH-1:0] r_acc;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin

@@ -37,7 +37,8 @@ module systolic_array_top #(
         for (i = 0; i < ARRAY_N; i++) begin : gen_row_pe
             for (j = 0; j < ARRAY_N; j++) begin : gen_col_pe
                 pe #(
-                    .DATA_WIDTH(DATA_WIDTH)
+                    .DATA_WIDTH(DATA_WIDTH),
+                    .ACC_WIDTH(ACC_W)
                 ) u_pe (
                     .clk(clk),
                     .rst_n(rst_n),
