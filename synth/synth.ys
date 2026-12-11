@@ -12,6 +12,7 @@ read_verilog -sv rtl/pe.sv
 read_verilog -sv rtl/systolic_array_top.sv
 read_verilog -sv rtl/systolic_array_hw.sv
 
+chparam -set ARRAY_N 8 systolic_array_hw
 hierarchy -check -top systolic_array_hw
 
 # Flatten, optimize, and map combinational logic to LUT6 + flip-flops

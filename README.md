@@ -1,13 +1,12 @@
 # Systolic-Matrix-Accelerator
 
-An open-source, hardware accelerator implementing an 8-bit matrix multiplication data path via systolic array architecture. Written in SystemVerilog, the design features pipelined processing elements (PEs) optimized for Multiply-Accumulate (MAC) operations, validated through automated synthesis and simulation toolflows.
+An open-source, hardware accelerator implementing an 8-bit matrix multiplication data path scalable to NxN via systolic array architecture. Written in SystemVerilog, the design features pipelined processing elements (PEs) optimized for Multiply-Accumulate (MAC) operations, validated through automated synthesis and simulation toolflows.
 
 ## Systolic Array Matrix Multiplier
 
-A 4×4 systolic-array matrix multiplier in SystemVerilog (signed 8-bit inputs,
-18-bit accumulators). The core is written with `generate` loops and an `ARRAY_N`
-parameter, but only `ARRAY_N = 4` has been tested (see
-[Limitations](#limitations)).
+A parameterized NxN systolic-array matrix multipliter in SystemVerilog with signed 'DATA_WIDTH' -bit inputs (defaulted to 8) and '2*DATA_WIDTH + $clog2(ARRAY_N)' bit accumulators, making 18 bits at N=4 and 19 at N=8. Matrix core is built with 'generate' loops and an 'ARRAY_N' parameter to resize the entire array. 'ARRAY_N = 4' and 'ARRAY_N=8' have been tested in simulation and synthesis.
+
+see[Limitations](#limitations) for synthesis tasks
 
 Verified in simulation on Icarus Verilog and Verilator, and lint-clean under
 `verilator -Wall`. Synthesized via `Yosys`.
@@ -125,3 +124,4 @@ make clean
 ## Limitations
 
 - Synthesized in Yosys, LUT counts and Fmax were not measured.
+- Only N=4 and N=8 have been tested, but other sizes should also work.
