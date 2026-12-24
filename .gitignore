@@ -1,0 +1,10 @@
+# Simulation and build output
+build/
+work/
+obj_dir/
+*.vcd
+*.out
+*.vvp
+sim/sim_pe
+sim/sim_hw
+sim/sim_out
